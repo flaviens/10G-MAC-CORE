@@ -35,7 +35,7 @@ Taking this from abstract Verilog all the way through a rigid physical design fl
 
 ## Physical Design & Silicon Signoff (RTL-to-GDSII)
 
-![Routed Silicon Layout](layout.png)
+![Routed Silicon Layout](img/layout.png)
 
 - [x] **Automated OpenROAD pipeline** (Floorplan, Place, CTS, Route).
 - [x] **Pin placement and track generation** bound to external boundaries.
