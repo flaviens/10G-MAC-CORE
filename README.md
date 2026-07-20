@@ -1,6 +1,6 @@
 # 10G Ethernet MAC Core
 
-![10G MAC Core Architecture](architecture.png)
+![10G MAC Core Architecture](img/architecture.png)
 
 **Status:** Tape-Out Ready (Sky130 GDSII)  
 **Language:** SystemVerilog  
