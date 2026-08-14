@@ -40,9 +40,9 @@ module mac_tx #(
         end else begin
             current_state <= next_state;
             
-            if (current_state == PREAMBLE || current_state == FCS) begin
+            if ((current_state == PREAMBLE || current_state == FCS) && m_axis_tready) begin
                 byte_counter <= byte_counter + 1;
-            end else begin
+            end else if (current_state != PREAMBLE && current_state != FCS) begin
                 byte_counter <= '0;
             end
 
@@ -58,7 +58,7 @@ module mac_tx #(
         next_state = current_state;
         case (current_state)
             IDLE:     if (s_axis_tvalid) next_state = PREAMBLE;
-            PREAMBLE: if (byte_counter == 4'd7) next_state = DATA;
+            PREAMBLE: if (byte_counter == 4'd7 && m_axis_tready) next_state = DATA;
             DATA:     if (s_axis_tvalid && s_axis_tlast && m_axis_tready) next_state = FCS;
             FCS:      if (byte_counter == 4'd3 && m_axis_tready) next_state = IDLE;
             default:  next_state = IDLE;
@@ -103,4 +103,3 @@ module mac_tx #(
         endcase
     end
 endmodule
-
